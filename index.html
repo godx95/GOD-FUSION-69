@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>GOD FUSIONAL</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --cyan:#00f7ff;
+  --gold:#ffcc00;
+  --green:#00ff66;
+  --red:#ff003c;
+}
+
+html,body{
+  margin:0;
+  height:100%;
+  background:#000;
+  font-family:Orbitron,sans-serif;
+  color:#fff;
+}
+
+/* ================= TOP PATTI ================= */
+.top-bar{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  min-height:56px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:6px 12px;
+  background:rgba(0,0,0,.78);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(255,255,255,.15);
+  z-index:10000;
+}
+
+.top-bar img{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  border:2px solid var(--gold);
+  flex-shrink:0;
+}
+
+.top-text{
+  display:flex;
+  flex-direction:column;
+  line-height:1.15;
+}
+
+.top-text .title{
+  font-size:19px;
+  font-weight:900;
+  color:var(--gold);
+  text-shadow:0 0 10px rgba(255,204,0,.95);
+  white-space:normal;
+}
+
+.top-text .tg{
+  font-size:9px;
+  font-weight:600;
+  color:#bbb;
+  letter-spacing:.4px;
+}
+
+/* ================= GAME ================= */
+#game-frame{
+  position:absolute;
+  top:56px;
+  left:0;
+  width:100%;
+  height:calc(100% - 56px);
+  border:none;
+}
+
+/* ================= MAIN BOX ================= */
+.hack-box{
+  position:fixed;
+  width:260px;
+  padding:14px;
+  background:rgba(0,0,0,.7);
+  backdrop-filter:blur(14px);
+  border-radius:14px;
+  border:1.5px solid var(--cyan);
+  box-shadow:0 0 18px rgba(0,247,255,.4);
+  z-index:9999;
+  transition:.3s ease;
+}
+
+/* HEADER */
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.brand{
+  color:var(--gold);
+  font-weight:900;
+  text-shadow:0 0 8px rgba(255,204,0,.9);
+}
+
+/* DOT */
+.dot{
+  width:22px;
+  height:22px;
+  border-radius:50%;
+  background:var(--gold);
+  color:#000;
+  font-size:18px;
+  font-weight:900;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  box-shadow:0 0 10px rgba(255,204,0,1);
+}
+
+/* PANEL */
+.panel{
+  margin-top:10px;
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:10px;
+  padding:10px;
+  text-align:center;
+}
+
+#period{
+  color:var(--cyan);
+  font-weight:900;
+  text-shadow:0 0 10px rgba(0,247,255,1);
+}
+
+.timer{
+  font-size:36px;
+  color:var(--green);
+  font-weight:900;
+  text-shadow:0 0 14px rgba(0,255,102,1);
+}
+
+.result{
+  font-size:18px;
+  font-weight:900;
+  margin-top:6px;
+}
+
+/* FOOTER */
+.footer{
+  margin-top:8px;
+  font-size:9px;
+  display:flex;
+  justify-content:space-between;
+  opacity:.9;
+}
+
+/* MINIMIZED MODE */
+.hack-box.min{
+  width:60px;
+  height:60px;
+  padding:0;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 0 20px rgba(255,204,0,1);
+}
+
+.hack-box.min .header,
+.hack-box.min .panel,
+.hack-box.min .footer{
+  display:none;
+}
+
+/* MINI LOGO */
+.mini{
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  overflow:hidden;
+  border:2px solid var(--gold);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.mini img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP PATTI -->
+<div class="top-bar">
+  <img src="https://i.postimg.cc/431RhYpD/IMG-20250811-093956-512.jpg">
+  <div class="top-text">
+    <span class="title">GOD PRIVATE MODS</span>
+    <span class="tg">Telegram – @PredictorrGod</span>
+  </div>
+</div>
+
+<iframe id="game-frame" src="https://tswgg.world"></iframe>
+
+<div class="hack-box" id="box" style="transform:translate3d(20px,120px,0)">
+  <div class="header">
+    <div class="brand">GOD FUSION 2.0</div>
+    <div class="dot" id="toggle">●</div>
+  </div>
+
+  <div class="panel">
+    <div>PERIOD <span id="period">000</span></div>
+    <div class="timer" id="timer">00</div>
+    <div class="result" id="res">WAIT</div>
+  </div>
+
+  <div class="footer">
+    <span>FUSION SERVER</span><span>AI</span>
+  </div>
+
+  <div class="mini" id="mini" style="display:none">
+    <img src="https://i.postimg.cc/431RhYpD/IMG-20250811-093956-512.jpg">
+  </div>
+</div>
+
+<script>
+/* =============================
+   PERIOD + TIMER (ANDROID MATCH)
+============================= */
+function updatePeriodAndTimer(){
+  const now = new Date();
+  const ist = new Date(
+    now.toLocaleString("en-US",{timeZone:"Asia/Kolkata"})
+  );
+
+  const seconds = ist.getSeconds();
+  const remaining = 60 - seconds;
+
+  const currentHour = ist.getHours();
+  const currentMinute = ist.getMinutes();
+
+  const startHour = 5;
+  const startMinute = 29;
+
+  let elapsedMinutes =
+    (currentHour*60 + currentMinute) -
+    (startHour*60 + startMinute);
+
+  if(elapsedMinutes < 0) elapsedMinutes = 0;
+
+  const yyyy = ist.getFullYear();
+  const mm = String(ist.getMonth()+1).padStart(2,"0");
+  const dd = String(ist.getDate()).padStart(2,"0");
+
+  const fullPeriod =
+    `${yyyy}${mm}${dd}100001${String(elapsedMinutes).padStart(4,"0")}`;
+
+  /* 🔥 SHOW ONLY LAST 3 DIGITS */
+  period.innerText = fullPeriod.slice(-3);
+
+  timer.innerText = `00:${String(remaining).padStart(2,"0")}`;
+
+  return remaining;
+}
+
+/* =============================
+   MAIN LOOP (1 RESULT / PERIOD)
+============================= */
+let lock=false;
+function loop(){
+  const r = updatePeriodAndTimer();
+
+  if(r<=2 || r>=58){
+    res.innerText="WAIT";
+    res.style.color="#ffcc00";
+    lock=false;
+  }
+  else if(!lock){
+    const out =
+      Number(period.innerText)%2===0 ? "BIG":"SMALL";
+    res.innerText=out;
+    res.style.color=out==="BIG"?"#00f7ff":"#ff003c";
+    lock=true;
+  }
+  requestAnimationFrame(loop);
+}
+loop();
+
+/* =============================
+   MINIMIZE / RESTORE
+============================= */
+toggle.onclick=()=>{
+  box.classList.add("min");
+  mini.style.display="flex";
+};
+mini.onclick=()=>{
+  box.classList.remove("min");
+  mini.style.display="none";
+};
+
+/* =============================
+   DRAG
+============================= */
+let x=20,y=120,sx=0,sy=0,drag=false;
+box.addEventListener("touchstart",e=>{
+  drag=true;
+  sx=e.touches[0].clientX-x;
+  sy=e.touches[0].clientY-y;
+});
+document.addEventListener("touchend",()=>drag=false);
+document.addEventListener("touchmove",e=>{
+  if(!drag)return;
+  x=e.touches[0].clientX-sx;
+  y=e.touches[0].clientY-sy;
+  box.style.transform=`translate3d(${x}px,${y}px,0)`;
+});
+</script>
+
+</body>
+</html>
